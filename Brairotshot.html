@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAINROT.STORE — Wear The Void</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --concrete: #1C1C1C;
+    --white: #F0F0F0;
+    --neon: #39FF14;
+    --pink: #FF2D78;
+    --dim: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--neon);
+    text-decoration: none;
+    text-shadow: 0 0 20px #39FF1466;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--neon); }
+
+  .nav-cart {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    background: var(--neon);
+    color: var(--black);
+    border: none;
+    padding: 0.55rem 1.2rem;
+    cursor: crosshair;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .nav-cart:hover { background: var(--pink); color: #fff; transform: skewX(-4deg); }
+
+  /* ── TICKER ── */
+  .ticker {
+    margin-top: 68px;
+    background: var(--neon);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    padding: 0.4rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 60%, #39FF1410 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, #FF2D7815 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 16vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+  }
+
+  .hero-title .glitch-word {
+    display: block;
+    position: relative;
+    animation: glitch-flicker 6s infinite;
+  }
+
+  .hero-title .glitch-word::before,
+  .hero-title .glitch-word::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    overflow: hidden;
+  }
+
+  .hero-title .glitch-word::before {
+    color: var(--pink);
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    animation: glitch-before 6s infinite;
+    left: 3px;
+  }
+
+  .hero-title .glitch-word::after {
+    color: #00FFFF;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    animation: glitch-after 6s infinite;
+    left: -3px;
+  }
+
+  @keyframes glitch-flicker {
+    0%, 92%, 100% { opacity: 1; }
+    93% { opacity: 0.8; }
+    95% { opacity: 1; }
+    97% { opacity: 0.6; }
+    98% { opacity: 1; }
+  }
+
+  @keyframes glitch-before {
+    0%, 90%, 100% { transform: translate(0); opacity: 0; }
+    91% { transform: translate(-4px, 2px); opacity: 1; }
+    93% { transform: translate(4px, -2px); opacity: 1; }
+    95% { opacity: 0; }
+  }
+
+  @keyframes glitch-after {
+    0%, 90%, 100% { transform: translate(0); opacity: 0; }
+    92% { transform: translate(4px, 1px); opacity: 1; }
+    94% { transform: translate(-2px, -1px); opacity: 1; }
+    96% { opacity: 0; }
+  }
+
+  .hero-accent {
+    display: block;
+    color: var(--neon);
+    text-shadow: 0 0 60px #39FF1455;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: var(--dim);
+    letter-spacing: 0.05em;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 3rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+    padding: 1rem 3rem;
+    border: 2px solid var(--neon);
+    color: var(--neon);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--neon);
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    z-index: -1;
+  }
+
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-cta:hover { color: var(--black); box-shadow: 0 0 40px #39FF1455; }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dim);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #1e1e1e;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 5rem 2.5rem 6rem;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .products-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .products-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+  }
+
+  .products-title span { color: var(--neon); }
+
+  .filter-bar {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--dim);
+    background: transparent;
+    color: var(--dim);
+    cursor: crosshair;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: var(--neon);
+    color: var(--neon);
+    background: #39FF1410;
+  }
+
+  /* Grille asymétrique */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 320px;
+    gap: 1.5rem;
+  }
+
+  .product-card { grid-column: span 4; grid-row: span 1; }
+  .product-card:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+  .product-card:nth-child(4) { grid-column: span 3; }
+  .product-card:nth-child(6) { grid-column: span 5; grid-row: span 2; }
+  .product-card:nth-child(7) { grid-column: span 3; }
+
+  .card-inner {
+    position: relative;
+    height: 100%;
+    background: var(--concrete);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+
+  .card-inner:hover { transform: translateY(-4px); }
+
+  /* Glitch effect on hover */
+  .card-inner::before,
+  .card-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.1s;
+    mix-blend-mode: screen;
+  }
+
+  .card-inner::before {
+    background: rgba(255, 45, 120, 0.35);
+    clip-path: polygon(0 30%, 100% 25%, 100% 45%, 0 50%);
+  }
+
+  .card-inner::after {
+    background: rgba(0, 255, 255, 0.35);
+    clip-path: polygon(0 55%, 100% 58%, 100% 72%, 0 69%);
+  }
+
+  .card-inner:hover::before { opacity: 1; animation: glitch-stripe-r 0.4s steps(2) infinite; }
+  .card-inner:hover::after  { opacity: 1; animation: glitch-stripe-c 0.4s steps(2) infinite; }
+
+  @keyframes glitch-stripe-r {
+    0%   { transform: translate(-3px, 0); }
+    100% { transform: translate(3px, 0); }
+  }
+
+  @keyframes glitch-stripe-c {
+    0%   { transform: translate(2px, 0); }
+    100% { transform: translate(-2px, 0); }
+  }
+
+  .card-img {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    font-size: 6rem;
+    background: linear-gradient(135deg, #141414 0%, #1e1e1e 100%);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .card-img .noise {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    background: var(--pink);
+    color: #fff;
+    z-index: 2;
+  }
+
+  .card-info {
+    padding: 1.2rem 1.4rem;
+    border-top: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .card-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+  }
+
+  .card-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--neon);
+    white-space: nowrap;
+    text-shadow: 0 0 15px #39FF1455;
+  }
+
+  .card-buy {
+    display: block;
+    width: 100%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-align: center;
+    padding: 0.8rem;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #2a2a2a;
+    color: var(--dim);
+    cursor: crosshair;
+    transition: all 0.2s;
+  }
+
+  .card-buy:hover {
+    background: var(--neon);
+    color: var(--black);
+    border-color: var(--neon);
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    padding: 2.5rem 0;
+    border-top: 1px solid #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    animation: marquee-scroll 20s linear infinite;
+  }
+
+  .marquee-inner span { color: var(--pink); margin: 0 1.5rem; }
+
+  @keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 6rem 2.5rem;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+    background: var(--concrete);
+    display: grid;
+    place-items: center;
+    font-size: 10rem;
+    overflow: hidden;
+  }
+
+  .about-visual::after {
+    content: 'VOID';
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: #39FF1420;
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+  }
+
+  .about-text .section-label { margin-bottom: 2rem; }
+
+  .about-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-heading em {
+    font-style: normal;
+    color: var(--neon);
+  }
+
+  .about-body {
+    color: #888;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 3rem;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-num span { color: var(--pink); }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--concrete);
+    padding: 5rem 2.5rem;
+    text-align: center;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+  }
+
+  .newsletter-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter-title span { color: var(--neon); }
+
+  .newsletter-sub {
+    color: var(--dim);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .newsletter-form {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: #111;
+    border: 1px solid var(--dim);
+    border-right: none;
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .newsletter-input::placeholder { color: var(--dim); }
+  .newsletter-input:focus { border-color: var(--neon); }
+
+  .newsletter-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    padding: 1rem 2rem;
+    background: var(--neon);
+    color: var(--black);
+    border: none;
+    cursor: crosshair;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .newsletter-btn:hover { background: var(--pink); color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--neon);
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 15px #39FF1433;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: #333;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 300px;
+    }
+    .product-card,
+    .product-card:nth-child(1),
+    .product-card:nth-child(4),
+    .product-card:nth-child(6),
+    .product-card:nth-child(7) {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { height: 260px; font-size: 7rem; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .products { padding: 4rem 1.5rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .about { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BRAINROT.STORE</a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#newsletter">Drop</a></li>
+    <li><a href="#">Taille</a></li>
+  </ul>
+  <button class="nav-cart">🛒 Panier (0)</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    FREE SHIPPING 100€+ &nbsp;·&nbsp; LIVRAISON FR 48H &nbsp;·&nbsp; DROP SIGMA DISPONIBLE &nbsp;·&nbsp; COOKED &amp; CERTIFIED &nbsp;·&nbsp; NO CAP &nbsp;·&nbsp; FREE SHIPPING 100€+ &nbsp;·&nbsp; LIVRAISON FR 48H &nbsp;·&nbsp; DROP SIGMA DISPONIBLE &nbsp;·&nbsp; COOKED &amp; CERTIFIED &nbsp;·&nbsp; NO CAP &nbsp;·&nbsp;
+    FREE SHIPPING 100€+ &nbsp;·&nbsp; LIVRAISON FR 48H &nbsp;·&nbsp; DROP SIGMA DISPONIBLE &nbsp;·&nbsp; COOKED &amp; CERTIFIED &nbsp;·&nbsp; NO CAP &nbsp;·&nbsp; FREE SHIPPING 100€+ &nbsp;·&nbsp; LIVRAISON FR 48H &nbsp;·&nbsp; DROP SIGMA DISPONIBLE &nbsp;·&nbsp; COOKED &amp; CERTIFIED &nbsp;·&nbsp; NO CAP &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-eyebrow">☆ Collection Originale — Saison 01 ☆</p>
+    <h1 class="hero-title">
+      <span class="glitch-word" data-text="BRAIN">BRAIN</span>
+      <span class="hero-accent">ROT</span>
+    </h1>
+    <p class="hero-sub">Des fringues pour ceux qui ont regardé trop d'internet. Oversize, overprinted, overthought.</p>
+    <a href="#shop" class="hero-cta">VOIR LA COLLECTION</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="shop">
+  <div class="products-header">
+    <div>
+      <p class="section-label">Catalogue</p>
+      <h2 class="products-title">LES <span>DROPS</span></h2>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">Oversize</button>
+      <button class="filter-btn">Graphique</button>
+      <button class="filter-btn">Édition Ltd.</button>
+    </div>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Card 1 — large -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span style="filter: drop-shadow(0 0 20px #FF2D78);">🐊</span>
+          <span class="card-badge">🔥 Bestseller</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">SKIBIDI CROC</div>
+            <div class="card-sub">Oversize · Unisexe</div>
+          </div>
+          <div class="card-price">42€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span style="filter: drop-shadow(0 0 20px #39FF14);">🧠</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">GLITCH BRAIN</div>
+            <div class="card-sub">Regular · Unisexe</div>
+          </div>
+          <div class="card-price">38€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span style="filter: drop-shadow(0 0 20px #00FFFF);">🐱</span>
+          <span class="card-badge" style="background:#39FF14; color:#000;">NEW</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">MEWING CAT</div>
+            <div class="card-sub">Oversize · Unisexe</div>
+          </div>
+          <div class="card-price">40€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span>🍕</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">GYATT PIZZA</div>
+            <div class="card-sub">Regular · Unisexe</div>
+          </div>
+          <div class="card-price">35€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span style="filter: drop-shadow(0 0 20px #FF2D78);">🦋</span>
+          <span class="card-badge" style="background:#222; border:1px solid #FF2D78; color:#FF2D78;">LTD</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">RIZZ BUTTERFLY</div>
+            <div class="card-sub">Édition Limitée</div>
+          </div>
+          <div class="card-price">55€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 6 — large -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span style="filter: drop-shadow(0 0 30px #39FF14); font-size: 8rem;">🐸</span>
+          <span class="card-badge" style="background:#39FF14; color:#000;">DROP SIGMA</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">SIGMA FROG</div>
+            <div class="card-sub">Oversize · Édition Sigma</div>
+          </div>
+          <div class="card-price">48€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+    <!-- Card 7 -->
+    <article class="product-card">
+      <div class="card-inner">
+        <div class="card-img">
+          <span class="noise"></span>
+          <span>🦆</span>
+        </div>
+        <div class="card-info">
+          <div>
+            <div class="card-name">NO CAP DUCK</div>
+            <div class="card-sub">Regular · Unisexe</div>
+          </div>
+          <div class="card-price">36€</div>
+        </div>
+        <button class="card-buy">+ AJOUTER AU PANIER</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    SIGMA GRINDSET <span>✦</span> NO CAP <span>✦</span> RIZZ LEVEL 99 <span>✦</span> GYATT <span>✦</span> SKIBIDI <span>✦</span> COOKED <span>✦</span> BASED <span>✦</span> OHIO CERTIFIED <span>✦</span> MEWING <span>✦</span> SIGMA GRINDSET <span>✦</span> NO CAP <span>✦</span> RIZZ LEVEL 99 <span>✦</span> GYATT <span>✦</span> SKIBIDI <span>✦</span> COOKED <span>✦</span> BASED <span>✦</span> OHIO CERTIFIED <span>✦</span> MEWING <span>✦</span>
+    SIGMA GRINDSET <span>✦</span> NO CAP <span>✦</span> RIZZ LEVEL 99 <span>✦</span> GYATT <span>✦</span> SKIBIDI <span>✦</span> COOKED <span>✦</span> BASED <span>✦</span> OHIO CERTIFIED <span>✦</span> MEWING <span>✦</span> SIGMA GRINDSET <span>✦</span> NO CAP <span>✦</span> RIZZ LEVEL 99 <span>✦</span> GYATT <span>✦</span> SKIBIDI <span>✦</span> COOKED <span>✦</span> BASED <span>✦</span> OHIO CERTIFIED <span>✦</span> MEWING <span>✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <span>😵‍💫</span>
+    <div class="scanlines"></div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">À propos</p>
+    <h2 class="about-heading">NÉS DU <em>CHAOS</em> D'INTERNET</h2>
+    <p class="about-body">BRAINROT.STORE, c'est pour ceux qui passent trop de temps sur leurs écrans et qui en sont fiers. Chaque t-shirt est une ode à la culture internet la plus absurde, la plus chaotique, la plus authentique qui soit.</p>
+    <p class="about-body">Impression premium sur coton 320g. Coupe oversize. Lavable à 30°. Certifié sigma.</p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-num">12<span>K</span></span>
+        <span class="stat-label">Clients Cuits</span>
+      </div>
+      <div>
+        <span class="stat-num">48<span>H</span></span>
+        <span class="stat-label">Livraison FR</span>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Rizz Garanti</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <h2 class="newsletter-title">REJOINS LE <span>DROP</span></h2>
+  <p class="newsletter-sub">Sois le premier informé des nouvelles collections</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="ton@email.com">
+    <button class="newsletter-btn">S'INSCRIRE</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">BRAINROT.STORE</span>
+  <ul class="footer-links">
+    <li><a href="#">Livraison</a></li>
+    <li><a href="#">Retours</a></li>
+    <li><a href="#">Guide des tailles</a></li>
+    <li><a href="#">CGV</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Instagram</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 BRAINROT.STORE — All rights cooked</span>
+</footer>
+
+<script>
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Add to cart feedback
+  let cartCount = 0;
+  const cartBtn = document.querySelector('.nav-cart');
+  document.querySelectorAll('.card-buy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cartCount++;
+      cartBtn.textContent = `🛒 Panier (${cartCount})`;
+      btn.textContent = '✓ AJOUTÉ !';
+      btn.style.color = 'var(--neon)';
+      btn.style.borderColor = 'var(--neon)';
+      setTimeout(() => {
+        btn.textContent = '+ AJOUTER AU PANIER';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 1800);
+    });
+  });
+
+  // Newsletter
+  document.querySelector('.newsletter-btn').addEventListener('click', () => {
+    const inp = document.querySelector('.newsletter-input');
+    if (inp.value) {
+      inp.value = '';
+      inp.placeholder = '✓ Cooked. On te tient au courant.';
+    }
+  });
+</script>
+</body>
+</html>
